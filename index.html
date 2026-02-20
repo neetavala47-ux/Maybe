@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e9dfd2;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  background: #f5ebe0;
+  width: 820px;
+  height: 460px;
+  display: flex;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.image-section {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e6d5c3;
+}
+
+.image-section img {
+  width: 280px;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.text-section {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #8b5e3c;
+  padding: 20px;
+}
+
+.text-section h1 {
+  font-size: 50px;
+  margin-bottom: 12px;
+}
+
+.text-section p {
+  font-size: 18px;
+  margin-bottom: 22px;
+}
+
+.music-btn {
+  padding: 10px 24px;
+  background: #8b5e3c;
+  color: white;
+  border: none;
+  border-radius: 22px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.music-btn:hover {
+  background: #6e462c;
+}
+
+.emoji {
+  position: fixed;
+  bottom: -30px;
+  font-size: 30px;
+  animation: floatUp 4s ease forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-700px); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="image-section">
+    <img src="https://i.ibb.co/Kpy9Rjn4/Screenshot-20260220-190846-Instagram.jpg" alt="Birthday Image">
+  </div>
+
+  <div class="text-section">
+    <h1>Happisttt birhtdayyyy Darrlingggg💗✨️👑😚💖</h1>
+    <p>Cututuddiiii😚💗 I wish we were togetherr🥹🫶🖤🤍</p>
+    <button class="music-btn">Press mee🥹 I wanna get touched by youhh💗👑</button>
+  </div>
+
+</div>
+
+<script>
+const audio = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3");
+
+document.querySelector(".music-btn").addEventListener("click", () => {
+  audio.play();
+  startEmojiFloat();
+});
+
+function startEmojiFloat() {
+  const emojis = ["🎉","✨","🎂","💖","🥳"];
+  setInterval(() => {
+    const e = document.createElement("div");
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.classList.add("emoji");
+    e.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(e);
+    setTimeout(() => { e.remove(); }, 4000);
+  }, 300);
+}
+</script>
+
+</body>
+    </html>
